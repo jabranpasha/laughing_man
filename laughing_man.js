@@ -1,6 +1,9 @@
 const SQUARE_COUNT=3;
 const TIMER_SPEED=100;
-const SPEED=2;
+const SPEED=6;
+const BOX_WIDTH=500;
+const BOX_HEIGHT=400;
+const SQUARE_SIZE=50;
 
 const firstSquare= document.querySelector("#square");
 
@@ -34,7 +37,27 @@ Array.from(box.children).forEach(
             y = y + dy;
             element.style.left = x + "px";
             element.style.top = y + "px";
-
+            if (x <= 0 || x >= BOX_WIDTH - SQUARE_SIZE) {
+            dx = -dx;
+            element.style.backgroundColor = getColor();
+            element.style.borderColor = getColor();
+        }
+            if (y <= 0 || y >= BOX_HEIGHT - SQUARE_SIZE) {
+                dy = -dy;
+                element.style.backgroundColor = getColor();
+                element.style.borderColor = getColor();
+            }
         },TIMER_SPEED);
     }
 );
+
+function getColor(){
+    let possibleLetters = "0123456789ABCDEF";
+    let color = "#";
+    for (let i = 0; i<6;i++){
+        let position = parseInt(Math.random() * 
+        possibleLetters.length);
+        color+=possibleLetters.charAt(position);
+    }
+    return color;
+}
